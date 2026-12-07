@@ -132,10 +132,18 @@ const schemaStatements = [
 ];
 
 const cabinetSeeds = [
-  ['cabinet-1', 'Cabinet 1', 2, 'Balcony · water fountain', 1],
-  ['cabinet-2', 'Cabinet 2', 2, 'Math wing', 2],
-  ['cabinet-3', 'Cabinet 3', 3, 'Northside · math hallway', 3],
+  ['cabinet-1', 'Cabinet 1', 2, 'Other side of the balcony', 1],
+  ['cabinet-2', 'Cabinet 2', 2, 'Main stairwell', 2],
+  ['cabinet-3', 'Cabinet 3', 3, '3200 hallway · by the main stairs', 3],
   ['cabinet-4', 'Cabinet 4', 4, 'Main staircase', 4],
+] as const;
+
+// December 2026 move. Applied once, and only to rows still showing the old
+// location, so a location someone already edited by hand is left alone.
+const cabinetMoves = [
+  ['cabinet-1', 'Balcony · water fountain', 'Other side of the balcony'],
+  ['cabinet-2', 'Math wing', 'Main stairwell'],
+  ['cabinet-3', 'Northside · math hallway', '3200 hallway · by the main stairs'],
 ] as const;
 
 const productSeeds = [
@@ -215,6 +223,13 @@ export async function ensureDatabase() {
       await db.batch([
         ...cabinetSeeds.map((cabinet) => db.prepare('UPDATE cabinets SET capacity=? WHERE id=?').bind(FULL_CABINET_CAPACITY, cabinet[0])),
         db.prepare("INSERT INTO settings (key,value,updated_at) VALUES ('cabinet_layout_5x50_v1','complete',?)").bind(now),
+      ]);
+    }
+    const cabinetMove = await db.prepare("SELECT value FROM settings WHERE key='cabinet_locations_2026_12'").first<{ value: string }>();
+    if (!cabinetMove) {
+      await db.batch([
+        ...cabinetMoves.map(([id, from, to]) => db.prepare('UPDATE cabinets SET location=? WHERE id=? AND location=?').bind(to, id, from)),
+        db.prepare("INSERT OR IGNORE INTO settings (key,value,updated_at) VALUES ('cabinet_locations_2026_12','complete',?)").bind(now),
       ]);
     }
     const inv: D1PreparedStatement[] = [];

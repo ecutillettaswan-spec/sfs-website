@@ -36,3 +36,14 @@ if (contactForm) {
     }
   });
 }
+
+// Dismissible announcement bar. Bump ALERT_ID for a new announcement so it shows again.
+const siteAlert = document.getElementById('siteAlert');
+const ALERT_ID = 'cabinets-moved-2026-12';
+if (siteAlert) {
+  try { if (localStorage.getItem('sfs-alert-dismissed') === ALERT_ID) siteAlert.hidden = true; } catch { /* storage blocked */ }
+  document.getElementById('siteAlertClose')?.addEventListener('click', () => {
+    siteAlert.hidden = true;
+    try { localStorage.setItem('sfs-alert-dismissed', ALERT_ID); } catch { /* storage blocked */ }
+  });
+}
