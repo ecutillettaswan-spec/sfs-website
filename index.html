@@ -22,7 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script>try{if(localStorage.getItem("sfs-alert-dismissed")==="cabinets-moved-2026-12")document.documentElement.classList.add("alert-dismissed")}catch(e){}</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,6 +100,16 @@
 </head>
 <body class="home">
 
+  <!-- ============ ANNOUNCEMENT ============ -->
+  <div class="site-alert" id="siteAlert" role="region" aria-label="Announcement">
+    <div class="site-alert-inner">
+      <p><strong>Heads up:</strong> the cabinets have moved. <a href="#moved">See the new spots <span aria-hidden="true">&darr;</span></a></p>
+      <button type="button" class="site-alert-close" id="siteAlertClose" aria-label="Dismiss announcement">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- ============ NAV ============ -->
   <header class="nav" id="top">
     <div class="nav-inner">
@@ -149,7 +160,7 @@
     </section>
 
     <nav class="section-jump" aria-label="On this page">
-      <div class="container"><span>Explore SFS</span><a href="#mission">Our mission</a><a href="#how">The cabinets</a><a href="#story">Our first year</a><a href="#help">Get involved</a></div>
+      <div class="container"><span>Explore SFS</span><a href="#mission">Our mission</a><a href="#how">The cabinets</a><a href="#story">Our first year</a><a href="#press">In the news</a><a href="#help">Get involved</a></div>
     </nav>
 
     <!-- ============ MISSION ============ -->
@@ -278,6 +289,31 @@
       </div>
     </section>
 
+    <!-- ============ THE CABINETS MOVED ============ -->
+    <section class="section section-moved" id="moved">
+      <div class="container moved-layout">
+        <div class="moved-intro">
+          <p class="eyebrow">Update · December 2026</p>
+          <h2>Have you noticed the cabinets moved?</h2>
+          <p class="moved-lede">You're not the only one. We moved the cabinets to new spots around the building so more students can reach them during the day.</p>
+          <p>Three of the four cabinets now sit closer to the main stairs and busier hallways, where more students pass between classes. The easier a cabinet is to reach, the more students get the support they need without going out of their way to find it.</p>
+        </div>
+        <figure class="moved-figure">
+          <img src="assets/cabinets-moved.webp" width="570" height="855" loading="lazy" alt="SFS poster titled Where are the cabinets? Cabinet 1: the balcony cabinet is now on the other side of the balcony. Cabinet 2: the other second-floor cabinet moved to the main stairwell area. Cabinet 3: the third-floor cabinet is in the 3200 hallway, right next to the main stairs. Cabinet 4: staying where it is. Grab a snack when you need one!">
+        </figure>
+        <div class="moved-details">
+          <h3>Where to find them now</h3>
+          <ol class="moved-list">
+            <li><span class="moved-num" aria-hidden="true">1</span><div><strong>Cabinet 1 · 2nd floor</strong><span>Now on the other side of the balcony.</span></div></li>
+            <li><span class="moved-num" aria-hidden="true">2</span><div><strong>Cabinet 2 · 2nd floor</strong><span>Moved to the main stairwell area.</span></div></li>
+            <li><span class="moved-num" aria-hidden="true">3</span><div><strong>Cabinet 3 · 3rd floor</strong><span>In the 3200 hallway, right next to the main stairs.</span></div></li>
+            <li class="moved-same"><span class="moved-num" aria-hidden="true">4</span><div><strong>Cabinet 4 · 4th floor</strong><span>Staying right where it is.</span></div></li>
+          </ol>
+          <p class="moved-close">Same snacks, same rules: free for everyone, no questions asked. <strong>Grab a snack when you need one.</strong></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ WHAT'S NEW ============ -->
     <section class="section section-paper" id="news">
       <div class="container">
@@ -318,8 +354,60 @@
       </div>
     </section>
 
+
+    <!-- ============ IN THE NEWS ============ -->
+    <section class="section section-light" id="press">
+      <div class="container">
+        <p class="eyebrow">In the news</p>
+        <h2>Read more about SFS.</h2>
+        <p class="press-lede">From the Chicago Tribune to OPRF's own student paper, here's where people have written about the cabinets and the students behind them.</p>
+        <ul class="press-grid">
+          <li><a class="press-card" href="https://www.oakpark.com/2026/11/24/help-fight-food-insecurity-at-oprf/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Wednesday Journal</span><time datetime="2026-11-24">Nov 24, 2026</time></span>
+            <span class="press-title">Help fight food insecurity at OPRF</span>
+            <span class="press-host">oakpark.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://www.oakpark.com/2026/08/25/students-feeding-students/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Wednesday Journal</span><time datetime="2026-08-25">Aug 25, 2026</time></span>
+            <span class="press-title">Students Feeding Students</span>
+            <span class="press-host">oakpark.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://www.chicagobusiness.com/elevate/ccb-suburban-chicago-teens-mutual-aid-20260713/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Crain's Chicago Business</span><time datetime="2026-07-13">Jul 13, 2026</time></span>
+            <span class="press-title">Suburban Chicago teens and mutual aid</span>
+            <span class="press-host">chicagobusiness.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://www.chicagotribune.com/2026/07/06/oprf-students-feeding-students/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Chicago Tribune</span><time datetime="2026-07-06">Jul 6, 2026</time></span>
+            <span class="press-title">OPRF Students Feeding Students</span>
+            <span class="press-host">chicagotribune.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://www.oakpark.com/2026/06/30/oprf-board-split-snack-program-for-hungry-students/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Wednesday Journal</span><time datetime="2026-06-30">Jun 30, 2026</time></span>
+            <span class="press-title">OPRF board split on snack program for hungry students</span>
+            <span class="press-host">oakpark.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://www.oakpark.com/2026/06/02/snacks-for-students-at-oprf/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Wednesday Journal</span><time datetime="2026-06-02">Jun 2, 2026</time></span>
+            <span class="press-title">Snacks for students at OPRF</span>
+            <span class="press-host">oakpark.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://citizenportal.ai/articles/8308017/illinois/school-boards/oak-park-river-forest-sd-200/student-led-students-feeding-students-asks-oprf-board-for-157000-to-expand-snack-cabinets-trustees-ask-for-more-data" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Citizen Portal</span><span>School board coverage</span></span>
+            <span class="press-title">Students Feeding Students asks OPRF board for $157,000 to expand snack cabinets</span>
+            <span class="press-host">citizenportal.ai <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+          <li><a class="press-card" href="https://trapezeonline.com/6750/features/fighting-hunger/" target="_blank" rel="noopener">
+            <span class="press-meta"><span class="press-outlet">Trapeze</span><span>OPRF student newspaper</span></span>
+            <span class="press-title">Fighting hunger</span>
+            <span class="press-host">trapezeonline.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ HOW TO HELP ============ -->
-    <section class="section section-light" id="help">
+    <section class="section section-light section-tight" id="help">
       <div class="container">
         <p class="eyebrow">How to help</p>
         <h2>Keep the cabinets stocked.</h2>
@@ -332,8 +420,8 @@
           </article>
           <article class="help-card">
             <h3>Share</h3>
-            <p>Tell friends, family, and neighbors about the cabinets. The Wednesday Journal covered the program and the students behind it.</p>
-            <a class="btn btn-ghost-dark" href="https://www.oakpark.com/2026/06/02/snacks-for-students-at-oprf/" target="_blank" rel="noopener">Read the Wednesday Journal story</a>
+            <p>Tell friends, family, and neighbors about the cabinets. Local and Chicago news outlets have covered the program and the students behind it.</p>
+            <a class="btn btn-ghost-dark" href="#press">Read the coverage</a>
           </article>
           <article class="help-card">
             <h3>Follow</h3>
@@ -475,7 +563,7 @@
       <div class="footer-col">
         <h3>Act</h3>
         <a href="https://www.zeffy.com/en-US/donation-form/sustain-the-safety-net-students-feeding-students-sfs" target="_blank" rel="noopener">Donate via Zeffy</a>
-        <a href="https://www.oakpark.com/2026/06/02/snacks-for-students-at-oprf/" target="_blank" rel="noopener">Read our story</a>
+        <a href="#press">In the news</a>
       </div>
     </div>
     <div class="container footer-legal">
@@ -483,7 +571,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
   <script src="/analytics.js" defer></script>
 </body>
 </html>
